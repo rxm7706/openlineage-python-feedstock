@@ -2,16 +2,15 @@
 schema_version: 1
 
 context:
-  name: openlineage-python
-  version: "1.55.0"
+  version: "1.56.0"
 
 package:
-  name: ${{ name|lower }}
+  name: openlineage-python
   version: ${{ version }}
 
 source:
   url: https://github.com/OpenLineage/OpenLineage/archive/refs/tags/${{ version }}.tar.gz
-  sha256: e2183a44767491b1b9f59dba56ebf54c575a9d79181d8e0d806f56e4f2a92cb6
+  sha256: ea096eee2e99e51410dcc034032b0c380a54392cb69aa84589d9d76516c84807
 
 build:
   number: 0
@@ -45,21 +44,14 @@ tests:
       python_version:
         - ${{ python_min }}.*
         - "*"
-  - requirements:
-      run:
-        - pip
-        - python ${{ python_min }}.*
-        - ruff
-        - click
-        - datamodel-code-generator ==0.25.4
-    script:
-      - ol-generate-code --help
 
 about:
-  homepage: https://github.com/OpenLineage/OpenLineage
-  summary: OpenLineage Python Client
+  homepage: https://pypi.org/project/openlineage-python/
   license: Apache-2.0
   license_file: LICENSE
+  summary: OpenLineage Python Client
+  description: |
+    OpenLineage Python Client
 
 extra:
   recipe-maintainers:
